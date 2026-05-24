@@ -1,9 +1,4 @@
-package com.payment.rho
-
-import android.nfc.cardemulation.HostApduService
-import android.os.Bundle
-import android.util.Log
-import java.util.Locale
+package com.mca.rho
 
 /*
 class NfcApdu : HostApduService() {

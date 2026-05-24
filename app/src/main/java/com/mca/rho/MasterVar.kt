@@ -1,4 +1,4 @@
-package com.payment.rho
+package com.mca.rho
 
 //TODO: RHO CARD HOLDER 1.0
 
