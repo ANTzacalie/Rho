@@ -1,175 +1,69 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:background="@color/black"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent">
-
-    <com.google.android.material.card.MaterialCardView
-        android:id="@+id/creditCard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="50dp"
-        android:layout_marginEnd="26dp"
-        app:cardBackgroundColor="@color/gray"
-        app:cardCornerRadius="25dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <TextView
-                android:id="@+id/bankName"
-                android:layout_width="wrap_content"
-                android:layout_height="30dp"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="20dp"
-                android:text="@string/revolut_bank"
-                android:textColor="@color/white"
-                android:textSize="20sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardHolder" />
-
-            <TextView
-                android:id="@+id/cardType"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="160dp"
-                android:layout_marginEnd="25dp"
-                android:layout_marginBottom="40dp"
-                android:text="@string/master_card"
-                android:textColor="@color/red"
-                android:textSize="18sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/cardCcv"
-                android:layout_width="wrap_content"
-                android:layout_height="20dp"
-                android:layout_marginStart="10dp"
-                android:layout_marginTop="5dp"
-                android:text="@string/ccv_178"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintStart_toEndOf="@+id/cardExp"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-            <TextView
-                android:id="@+id/cardExp"
-                android:layout_width="wrap_content"
-                android:layout_height="20dp"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="5dp"
-                android:text="@string/exp_02_24"
-                android:textColor="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-            <TextView
-                android:id="@+id/cardIban"
-                android:layout_width="250dp"
-                android:layout_height="20dp"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="23dp"
-                android:layout_marginEnd="95dp"
-                android:layout_marginBottom="10dp"
-                android:text="@string/iban_ro89173283278bg3456"
-                android:textColor="@color/black"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardCcv" />
-
-            <TextView
-                android:id="@+id/cardNumber"
-                android:layout_width="wrap_content"
-                android:layout_height="20dp"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="45dp"
-                android:text="@string/number_2688_9834_2734_1457"
-                android:textColor="@color/gold"
-                android:textSize="18sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/bankName" />
-
-            <TextView
-                android:id="@+id/cardHolder"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:text="@string/card_holder_john_mic"
-                android:textColor="@color/white"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </com.google.android.material.card.MaterialCardView>
-
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="25dp"
-        android:layout_marginEnd="25dp"
-        android:orientation="vertical"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView5">
-
-        <LinearLayout
-            android:id="@+id/cardPayments"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical">
-
+    style="@style/Group" android:layout_height="match_parent">
+    <ScrollView style="@style/WalletScroll" android:id="@+id/detailScroll">
+        <LinearLayout style="@style/Group">
+            <LinearLayout style="@style/Row" android:layout_marginVertical="12dp">
+                <TextView android:id="@+id/cardName" style="@style/Heading" android:layout_weight="1"
+                    android:layout_width="0dp" android:textSize="26sp" />
+                <ImageButton android:id="@+id/options" style="@style/WalletIcon"
+                    android:contentDescription="@string/options" android:src="@drawable/ic_more" />
+            </LinearLayout>
+            <com.mca.rho.CardFace android:id="@+id/creditCard" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <LinearLayout style="@style/Group" android:padding="20dp">
+                    <LinearLayout style="@style/Row">
+                        <TextView android:id="@+id/bankName" style="@style/Heading" android:layout_width="0dp"
+                            android:layout_weight="1" android:textColor="@color/ink" android:textSize="20sp" />
+                        <ImageView android:id="@+id/cardMark" android:layout_width="26dp" android:layout_height="26dp"
+                            android:importantForAccessibility="no" android:src="@drawable/ic_tap" />
+                    </LinearLayout>
+                    <LinearLayout style="@style/Group" android:id="@+id/paymentDetails" android:visibility="gone">
+                        <LinearLayout style="@style/Row" android:layout_marginTop="22dp">
+                            <ImageView android:layout_width="40dp" android:layout_height="30dp" android:src="@drawable/chip"
+                                android:importantForAccessibility="no" />
+                            <Space style="@style/Stretch" />
+                            <TextView android:id="@+id/cardType" style="@style/Heading" android:textColor="@color/ink"
+                                android:textStyle="bold|italic" android:textSize="17sp" />
+                        </LinearLayout>
+                        <TextView android:id="@+id/cardNumber" style="@style/Heading" android:layout_width="match_parent"
+                            android:textColor="@color/ink" android:fontFamily="monospace" android:layout_marginVertical="14dp"
+                            android:maxLines="1" android:textDirection="ltr" android:autoSizeTextType="uniform"
+                            android:autoSizeMinTextSize="12sp" android:autoSizeMaxTextSize="24sp" android:autoSizeStepGranularity="1sp" />
+                        <LinearLayout style="@style/Row">
+                            <TextView android:id="@+id/cardHolder" style="@style/Note" android:layout_width="0dp"
+                                android:layout_weight="1" android:layout_marginEnd="10dp" android:textAllCaps="true" android:textColor="@color/ink" />
+                            <TextView android:id="@+id/cardExp" style="@style/Heading" android:textSize="16sp"
+                                android:fontFamily="monospace" android:textColor="@color/ink" />
+                        </LinearLayout>
+                    </LinearLayout>
+                    <ImageView android:id="@+id/qrImage" android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:layout_marginTop="14dp" android:adjustViewBounds="true" android:background="@color/white"
+                        android:importantForAccessibility="no" android:visibility="gone" />
+                    <TextView android:id="@+id/tagData" style="@style/Note" android:layout_marginTop="36dp"
+                        android:textColor="@color/ink" android:textSize="16sp" android:visibility="gone" />
+                </LinearLayout>
+            </com.mca.rho.CardFace>
+            <TextView android:id="@+id/payload" style="@style/Note" android:layout_marginTop="16dp"
+                android:textSize="16sp" android:textColor="@color/white" android:visibility="gone"/>
+            <Button android:id="@+id/writeTag" style="@style/WalletAction.Secondary" android:text="@string/write_tag"
+                android:layout_marginTop="12dp" android:visibility="gone" app:icon="@drawable/ic_tap" />
+            <LinearLayout style="@style/Row" android:id="@+id/codeRow" android:visibility="gone" android:layout_marginTop="8dp">
+                <TextView style="@style/Note" android:text="@string/cvv" android:layout_width="0dp" android:layout_weight="1"/>
+                <TextView android:id="@+id/cardCcv" style="@style/Heading" android:textSize="17sp" android:letterSpacing="0.08"
+                    android:text="@string/masked" />
+                <ImageButton android:id="@+id/toggleCode" style="@style/WalletIcon" android:src="@drawable/ic_eye"
+                    android:contentDescription="@string/show_cvv" />
+            </LinearLayout>
+            <LinearLayout style="@style/Row" android:layout_marginTop="24dp" android:layout_marginBottom="8dp">
+                <TextView style="@style/Heading" android:text="@string/alarms" android:layout_width="0dp" android:layout_weight="1" />
+                <Button android:id="@+id/addAlarm" style="@style/WalletAction.Secondary" app:icon="@drawable/ic_add"
+                    android:text="@string/add_alarm" app:iconTint="@color/coral" />
+            </LinearLayout>
+            <LinearLayout android:id="@+id/cardPayments" style="@style/Group" />
+            <TextView android:id="@+id/timing" style="@style/Note" android:layout_marginTop="10dp" android:accessibilityLiveRegion="polite" />
         </LinearLayout>
-
     </ScrollView>
-
-    <androidx.constraintlayout.helper.widget.Layer
-        android:id="@+id/layer2"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginBottom="50dp"
-        app:constraint_referenced_ids="goBack"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <Button
-        android:id="@+id/goBack"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginBottom="50dp"
-        android:backgroundTint="@color/coral"
-        android:text="@string/back"
-        android:textColor="@color/white"
-        android:textSize="15sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintStart_toStartOf="parent" />
-
-    <TextView
-        android:id="@+id/textView5"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="122dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="123dp"
-        android:textColor="@color/green"
-        android:textSize="25sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/creditCard" />
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    <LinearLayout style="@style/Footer">
+        <Button android:id="@+id/goBack" style="@style/WalletAction" android:text="@string/back" app:icon="@drawable/ic_back" />
+    </LinearLayout>
+</LinearLayout>

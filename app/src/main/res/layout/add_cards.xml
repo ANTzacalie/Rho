@@ -1,289 +1,87 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black">
+    style="@style/Group" android:layout_height="match_parent">
+    <ScrollView android:id="@+id/editorScroll" style="@style/WalletScroll">
+        <LinearLayout style="@style/Group" android:focusableInTouchMode="true">
+            <TextView style="@style/Heading" android:layout_marginVertical="5dp" android:text="@string/name_your_card" />
+            <EditText android:id="@+id/cardName" android:importantForAutofill="no" style="@style/CardField" android:hint="@string/enter_card_name"
+                android:inputType="textCapSentences" android:backgroundTint="@color/coral" android:textColorHint="@color/silver"
+                android:textColor="@color/white" android:textSize="18sp" android:layout_marginBottom="4dp" />
+            <RadioGroup android:id="@+id/cardKind" style="@style/Row" android:layout_marginVertical="6dp" android:baselineAligned="false">
+                <RadioButton android:id="@+id/payment" style="@style/Choice" android:text="@string/payment_card" android:layout_weight="1" />
+                <RadioButton android:id="@+id/tag" style="@style/Choice" android:text="@string/nfc_tag" android:layout_weight="1" />
+                <RadioButton android:id="@+id/qr" style="@style/Choice" android:text="@string/qr_code" android:layout_weight="1" />
+            </RadioGroup>
+            <LinearLayout style="@style/Group" android:id="@+id/paymentFields">
+                <LinearLayout style="@style/Row" android:layout_marginTop="4dp" android:layout_marginBottom="6dp">
+                    <Button android:id="@+id/scanCard" style="@style/WalletAction.Secondary" app:icon="@drawable/ic_tap"
+                        android:layout_width="0dp" android:layout_weight="1" android:text="@string/read_nfc" />
+                    <Space android:layout_width="8dp" android:layout_height="1dp"/>
+                    <Button android:id="@+id/camera" style="@style/WalletAction.Secondary" app:icon="@drawable/ic_camera"
+                        android:layout_width="0dp" android:layout_weight="1" android:text="@string/camera" />
+                </LinearLayout>
+                <com.mca.rho.CardFace android:id="@+id/creditCard" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/Group" android:paddingHorizontal="16dp" android:paddingVertical="12dp">
+                        <LinearLayout style="@style/Row">
+                            <EditText android:id="@+id/cardHolder" android:importantForAutofill="no" style="@style/CardField.Part" android:hint="@string/holder"
+                                android:layout_weight="1.25" android:inputType="textCapWords" />
+                            <EditText android:id="@+id/bankName" android:importantForAutofill="no" style="@style/CardField.Part" android:hint="@string/bank"
+                                android:layout_marginStart="10dp" android:inputType="textCapWords" />
+                        </LinearLayout>
+                        <EditText android:id="@+id/cardNumber" style="@style/CardField" android:hint="@string/number"
+                            android:fontFamily="monospace" android:textSize="18sp" android:inputType="phone" android:maxLength="25"
+                            android:importantForAutofill="yes" android:autofillHints="creditCardNumber" />
+                        <LinearLayout style="@style/Row">
+                            <EditText android:id="@+id/cardExp_M" style="@style/CardField.Part" android:hint="@string/month"
+                                android:inputType="number" android:maxLength="2" android:importantForAutofill="yes" android:autofillHints="creditCardExpirationMonth" />
+                            <TextView style="@style/Heading" android:textColor="@color/ink" android:text="@string/slash" android:layout_marginHorizontal="5dp" />
+                            <EditText android:id="@+id/cardExp_Y" style="@style/CardField.Part" android:hint="@string/year"
+                                android:inputType="number" android:maxLength="4" android:importantForAutofill="yes" android:autofillHints="creditCardExpirationYear" />
+                            <EditText android:id="@+id/cardCcv" android:importantForAutofill="no" style="@style/CardField.Part" android:hint="@string/cvv"
+                                android:layout_marginStart="16dp" android:layout_weight="1.6" android:inputType="numberPassword" android:maxLength="4" />
+                        </LinearLayout>
+                        <EditText android:id="@+id/cardIban" android:importantForAutofill="no" style="@style/CardField" android:hint="@string/iban" android:inputType="textCapCharacters" />
+                    </LinearLayout>
+                </com.mca.rho.CardFace>
+                <TextView style="@style/Note" android:text="@string/required" android:layout_marginTop="10dp" />
+                <TextView style="@style/Heading" android:text="@string/network" android:layout_marginTop="14dp" android:layout_marginBottom="4dp" />
+                <RadioGroup android:id="@+id/network" style="@style/Row" android:layout_marginVertical="6dp" android:baselineAligned="false">
+                    <RadioButton android:id="@+id/visa" style="@style/Choice" android:text="@string/visa" android:layout_weight="0.82" />
+                    <RadioButton android:id="@+id/masterCard" style="@style/Choice" android:text="@string/mastercard" android:layout_weight="1.45" />
+                    <RadioButton android:id="@+id/other" style="@style/Choice" android:text="@string/other" android:layout_weight="0.86" />
+                </RadioGroup>
+            </LinearLayout>
+            <LinearLayout style="@style/Group" android:id="@+id/tagFields" android:visibility="gone" android:layout_marginTop="18dp">
+                <com.mca.rho.CardFace android:id="@+id/tagFace" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/Group" android:padding="22dp" android:gravity="center" android:minHeight="186dp">
+                        <ImageView android:layout_width="44dp" android:layout_height="44dp" android:src="@drawable/ic_tap" android:importantForAccessibility="no"/>
+                        <TextView android:id="@+id/tagInfo" style="@style/Note" android:textSize="16sp" android:gravity="center"
+                            android:layout_marginTop="16dp" android:textColor="@color/ink" />
+                    </LinearLayout>
+                </com.mca.rho.CardFace>
+                <Button android:id="@+id/scanTag" style="@style/WalletAction.Secondary" android:layout_marginTop="12dp"
+                    android:layout_gravity="center" android:text="@string/read_tag" app:icon="@drawable/ic_tap" />
+            </LinearLayout>
+            <LinearLayout style="@style/Group" android:id="@+id/qrFields" android:visibility="gone" android:layout_marginTop="18dp">
+                <com.mca.rho.CardFace android:id="@+id/qrFace" android:layout_width="match_parent" android:layout_height="wrap_content">
+                    <LinearLayout style="@style/Group" android:padding="18dp">
+                        <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_qr" android:importantForAccessibility="no"/>
+                        <EditText android:id="@+id/qrText" android:importantForAutofill="no" style="@style/CardField" android:minLines="3" android:gravity="top"
+                            android:layout_marginTop="10dp" android:singleLine="false" android:inputType="textMultiLine|textNoSuggestions" android:hint="@string/qr_text" />
+                    </LinearLayout>
+                </com.mca.rho.CardFace>
+                <TextView android:id="@+id/byteCount" style="@style/Note" android:layout_gravity="end" android:layout_marginTop="8dp" />
+            </LinearLayout>
+            <TextView style="@style/Heading" android:text="@string/card_color" android:layout_marginTop="10dp" />
+            <LinearLayout android:id="@+id/colors" style="@style/Row" android:layout_marginTop="4dp" />
 
-    <androidx.cardview.widget.CardView
-        android:id="@+id/creditCard"
-        android:layout_width="360dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="26dp"
-        app:cardBackgroundColor="@color/gray"
-        app:cardCornerRadius="25dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView4">
-
-        <androidx.constraintlayout.widget.ConstraintLayout
-            android:layout_width="match_parent"
-            android:layout_height="match_parent">
-
-            <EditText
-                android:id="@+id/bankName"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="20dp"
-                android:layout_marginTop="15dp"
-                android:hint="@string/enter_bank_name"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLines="1"
-                android:textColor="@color/white"
-                android:textColorHint="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintStart_toEndOf="@+id/cardHolder"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <EditText
-                android:id="@+id/cardCcv"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:layout_marginEnd="193dp"
-                android:hint="@string/ccv"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:maxLength="4"
-                android:maxLines="1"
-                android:textColor="@color/white"
-                android:textColorHint="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toEndOf="@+id/cardExp_Y"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-            <EditText
-                android:id="@+id/cardExp_M"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="10dp"
-                android:hint="@string/month"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:maxLength="2"
-                android:maxLines="1"
-                android:textColor="@color/white"
-                android:textColorHint="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-            <EditText
-                android:id="@+id/cardIban"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="129dp"
-                android:layout_marginBottom="15dp"
-                android:hint="@string/iban_you_can_optionally_add_it_here"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLength="34"
-                android:maxLines="1"
-                android:textColor="@color/black"
-                android:textColorHint="@color/white"
-                android:textSize="13sp"
-                app:layout_constraintBottom_toBottomOf="parent"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardCcv" />
-
-            <EditText
-                android:id="@+id/cardNumber"
-                android:layout_width="260dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="15dp"
-                android:layout_marginEnd="85dp"
-                android:hint="@string/enter_card_number"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:maxLength="16"
-                android:maxLines="1"
-                android:textColor="@color/gold"
-                android:textColorHint="@color/white"
-                android:textSize="14sp"
-                app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@+id/cardHolder" />
-
-            <EditText
-                android:id="@+id/cardHolder"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="15dp"
-                android:layout_marginTop="15dp"
-                android:hint="@string/enter_card_holder"
-                android:importantForAutofill="no"
-                android:inputType="text"
-                android:maxLines="1"
-                android:textColor="@color/white"
-                android:textColorHint="@color/white"
-                android:textSize="15sp"
-                app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toTopOf="parent" />
-
-            <TextView
-                android:id="@+id/textView6"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="15dp"
-                android:hint="@string/slash"
-                android:textColor="@color/white"
-                android:textSize="17sp"
-                app:layout_constraintStart_toEndOf="@+id/cardExp_M"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-            <EditText
-                android:id="@+id/cardExp_Y"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="5dp"
-                android:layout_marginTop="10dp"
-                android:hint="@string/year"
-                android:importantForAutofill="no"
-                android:inputType="number"
-                android:maxLength="2"
-                android:maxLines="1"
-                android:textColor="@color/white"
-                android:textColorHint="@color/white"
-                android:textSize="12sp"
-                app:layout_constraintStart_toEndOf="@+id/textView6"
-                app:layout_constraintTop_toBottomOf="@+id/cardNumber" />
-
-        </androidx.constraintlayout.widget.ConstraintLayout>
-
-    </androidx.cardview.widget.CardView>
-
-    <Button
-        android:id="@+id/addCard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="25dp"
-        android:layout_marginBottom="50dp"
-        android:backgroundTint="@color/coral"
-        android:text="@string/add_card"
-        android:textSize="15sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <TextView
-        android:id="@+id/textView4"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="25dp"
-        android:layout_marginEnd="145dp"
-        android:text="@string/complete_your_card_info"
-        android:textColor="@color/white"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/cardName" />
-
-    <TextView
-        android:id="@+id/textView8"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="20dp"
-        android:text="@string/payment_networkA"
-        android:textColor="@color/white"
-        android:textSize="20sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/creditCard" />
-
-    <Button
-        android:id="@+id/visaButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="45dp"
-        android:layout_marginTop="20dp"
-        android:backgroundTint="@color/white"
-        android:text="@string/visa"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toStartOf="@+id/masterCardButton"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
-
-    <Button
-        android:id="@+id/masterCardButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
-        android:backgroundTint="@color/white"
-        android:text="@string/master_cardA"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toStartOf="@+id/otherButton"
-        app:layout_constraintStart_toEndOf="@+id/visaButton"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
-
-    <Button
-        android:id="@+id/otherButton"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="10dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="44dp"
-        android:backgroundTint="@color/white"
-        android:text="@string/other"
-        android:textColor="@color/black"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toEndOf="@+id/masterCardButton"
-        app:layout_constraintTop_toBottomOf="@+id/textView8" />
-
-    <TextView
-        android:id="@+id/errorText"
-        android:layout_width="300dp"
-        android:layout_height="40dp"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="30dp"
-        android:layout_marginEnd="86dp"
-        android:textColor="@color/red"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/visaButton" />
-
-    <EditText
-        android:id="@+id/cardName"
-        android:layout_width="250dp"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="50dp"
-        android:layout_marginTop="20dp"
-        android:layout_marginEnd="111dp"
-        android:hint="@string/enter_card_name"
-        android:importantForAutofill="no"
-        android:inputType="text"
-        android:textColor="@color/white"
-        android:textColorHint="@color/white"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView11" />
-
-    <TextView
-        android:id="@+id/textView11"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="80dp"
-        android:layout_marginEnd="230dp"
-        android:text="@string/name_your_card"
-        android:textColor="@color/white"
-        android:textSize="22sp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+        </LinearLayout>
+    </ScrollView>
+    <TextView android:id="@+id/errorText" style="@style/Note" android:textColor="@color/coral"
+        android:accessibilityLiveRegion="polite" android:layout_marginHorizontal="20dp" android:visibility="gone" />
+    <LinearLayout style="@style/Footer">
+        <Button android:id="@+id/goBack" style="@style/WalletAction.Secondary" android:text="@string/back" app:icon="@drawable/ic_back" />
+        <Space style="@style/Stretch" />
+        <Button android:id="@+id/addCard" style="@style/WalletAction" android:text="@string/save_card" />
+    </LinearLayout>
+</LinearLayout>

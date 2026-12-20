@@ -1,62 +1,23 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout
-    android:id="@+id/constraintFather"
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
-    xmlns:tools="http://schemas.android.com/tools"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@color/black">
-
-    <TextView
-        android:id="@+id/textView3"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="25dp"
-        android:layout_marginTop="25dp"
-        android:text="@string/ho"
-        android:textAllCaps="false"
-        android:textColor="#FFAB00"
-        android:textSize="50sp"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
-
-    <androidx.constraintlayout.helper.widget.Layer
-        android:id="@+id/layer"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="25dp"
-        android:layout_marginBottom="50dp"
-        app:constraint_referenced_ids="addCard"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <Button
-        android:id="@+id/addCard"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginEnd="25dp"
-        android:layout_marginBottom="50dp"
-        android:backgroundTint="@color/coral"
-        android:text="@string/add"
-        android:textSize="15sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
-
-    <ScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="40dp"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@+id/textView3">
-
-        <LinearLayout
-            android:id="@+id/cardHolder"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical" />
-
-    </ScrollView>
-
-</androidx.constraintlayout.widget.ConstraintLayout>
+    style="@style/Group" android:layout_height="match_parent">
+    <TextView style="@style/Brand" android:layout_marginStart="24dp" android:layout_marginTop="14dp" />
+    <FrameLayout android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+        <androidx.recyclerview.widget.RecyclerView android:id="@+id/cardHolder" android:layout_width="match_parent"
+            android:layout_height="match_parent" android:paddingHorizontal="20dp" android:paddingVertical="22dp"
+            android:clipToPadding="false" app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
+        <ScrollView android:id="@+id/empty" android:layout_width="match_parent" android:layout_height="match_parent"
+            android:fillViewport="true" android:visibility="gone">
+            <LinearLayout style="@style/Group" android:gravity="center" android:paddingHorizontal="28dp">
+                <com.mca.rho.CardFan android:layout_width="228dp" android:layout_height="154dp" />
+                <TextView android:id="@+id/emptyTitle" style="@style/Heading" android:layout_marginTop="24dp"
+                    android:text="@string/no_cards" android:gravity="center" />
+                <TextView android:id="@+id/emptyNote" style="@style/Note" android:layout_marginTop="8dp"
+                    android:text="@string/empty_note" android:gravity="center" android:maxWidth="260dp" />
+            </LinearLayout>
+        </ScrollView>
+    </FrameLayout>
+    <LinearLayout style="@style/Footer" android:gravity="end">
+        <Button android:id="@+id/addCard" style="@style/WalletAction" android:text="@string/add" app:icon="@drawable/ic_add" />
+    </LinearLayout>
+</LinearLayout>

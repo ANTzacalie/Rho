@@ -1,122 +1,116 @@
 package com.mca.rho
 
-/*
-class NfcApdu : HostApduService() {
+import android.nfc.NdefMessage
+import android.nfc.NdefRecord
+import android.nfc.NfcAdapter
+import android.nfc.Tag
+import android.nfc.TagLostException
+import android.nfc.tech.IsoDep
+import android.nfc.tech.Ndef
+import android.util.Base64
+import androidx.appcompat.app.AlertDialog
+import java.io.IOException
+import java.util.concurrent.Executors
+import java.util.concurrent.atomic.AtomicBoolean
 
-    override fun processCommandApdu(commandApdu: ByteArray, extras: Bundle?): ByteArray {
-        Log.i("NfcApdu", "Received APDU: ${commandApdu.toHexString()}")
+data class TagScan(val uid: String, val technologies: String, val text: String, val ndef: String)
 
-        val command = CommandApdu(commandApdu)
-        return when (command.ins) {
+internal object TagReader {
+    fun read(tag: Tag): TagScan {
+        val ndef = Ndef.get(tag)
+        var unreadable = false
+        val message = try { ndef?.use { it.connect(); it.ndefMessage } }
+        catch (error: TagLostException) { throw error }
+        catch (_: IOException) { unreadable = true; null }
+        catch (_: android.nfc.FormatException) { unreadable = true; null }
+        val text = if (unreadable) "NDEF content unavailable; metadata only."
+            else message?.records?.joinToString("\n", transform = ::describe).orEmpty()
+        return TagScan(tag.id?.hex().orEmpty(), tag.techList.joinToString(", ") { it.substringAfterLast('.') },
+            text, message?.toByteArray()?.let { Base64.encodeToString(it, Base64.NO_WRAP) }.orEmpty())
+    }
 
-            //SELECT COMMAND
-            0xA4.toByte() -> SelectCommandHandler.processCommand(command)
-            //GET COMMAND
-            0xA8.toByte() -> GetProcessOpCommandHandler.processCommand(command)
-            //READ RECORD COMMAND
-            0xB2.toByte() -> ReadRecordCommandHandler.processCommand(command)
-            //GENERATE AC CRY COMMAND
-            0xAE.toByte() -> GenerateAcCommandHandler.processCommand(command)
-            0xCA.toByte() -> byteArrayOf(0x62, 0x83.toByte()) // AS I SEEN IN THE LOGS FOR CA
-            //HANDLE ERROR CASE
-            else -> generateErrorResponse()
-
+    internal fun describe(record: NdefRecord): String {
+        if (record.tnf == NdefRecord.TNF_WELL_KNOWN && record.type.contentEquals(NdefRecord.RTD_TEXT)) {
+            val payload = record.payload
+            if (payload.isEmpty()) return "Empty text record"
+            val status = payload[0].toInt() and 0xff
+            val offset = 1 + (status and 0x3f)
+            if (offset > payload.size) return "Invalid text record"
+            return payload.copyOfRange(offset, payload.size).toString(if (status and 0x80 == 0) Charsets.UTF_8 else Charsets.UTF_16)
         }
-
+        record.toUri()?.let { return it.toString() }
+        if (record.tnf == NdefRecord.TNF_MIME_MEDIA && record.type.toString(Charsets.US_ASCII).startsWith("text/")) {
+            return record.payload.toString(Charsets.UTF_8)
+        }
+        return "${record.type.toString(Charsets.US_ASCII).ifBlank { "Binary record" }} (${record.payload.size} bytes)"
     }
 
-    private fun generateErrorResponse(): ByteArray {
-        return byteArrayOf(0x6A, 0x82.toByte()) // Status word indicating an error
-    }
-
-    override fun onDeactivated(reason: Int) {
-        Log.d("NfcApdu", "Service deactivated, reason: $reason")
-        // Handle deactivation of the service
-    }
-
-}
-
-
-class CommandApdu(apdu: ByteArray) {
-
-    val cla: Byte = apdu.getOrElse(0) { 0 }
-    val ins: Byte = apdu.getOrElse(1) { 0 }
-    val p1: Byte =  apdu.getOrElse(2) { 0 }
-    val p2: Byte =  apdu.getOrElse(3) { 0 }
-    private val lc: Byte =  apdu.getOrElse(4) { 0 }
-    val data: ByteArray = apdu.copyOfRange(5, 5 + lc)
-    val le: Byte? = apdu.getOrNull(5 + lc.toInt())
-    // ALL APDU FIELDS COMPLETED
-
-}
-
-
-
-object SelectCommandHandler {
-
-    fun processCommand(command: CommandApdu): ByteArray {
-
-        return byteArrayOf(0x90.toByte(), 0x00.toByte())
-    }
-
-}
-
-object GetProcessOpCommandHandler {
-
-    fun processCommand(command: CommandApdu): ByteArray {
-
-        // Define the AIP bytes based on the above structure
-        val aipByte1: Byte = 0b00011001.toByte() // Bits 8-5: 0001 (Offline PIN supported), Bits 4-1: 1001 (No CVM required)
-        val aipByte2: Byte = 0x80.toByte() // RFU (Reserved for Future Use)
-
-        // Construct the AIP byte array
-        val aip: ByteArray = byteArrayOf(aipByte1, aipByte2)
-
-        //ONLY THE NECESSARY ENTRY'S FOR POS
-        // AFL entries for card information
-        val aflEntry1: ByteArray = byteArrayOf(
-            0x10, // SFI = 1
-            0x01, // Start record number = 1
-            0x01, // End record number = 1 (Only one record)
-            0x01  // Number of records = 1
-        )
-        val aflEntry2: ByteArray = byteArrayOf(
-            0x20, // SFI = 2
-            0x00, // Start record number = 0 , DOSE NOT EXIST
-            0x00, // End record number = 0 (Zero records)
-            0x00  // Number of records = 0
-        )
-
-
-        val afl: ByteArray = aflEntry1 + aflEntry2
-
-
-        return byteArrayOf(0x77.toByte()) + aip.size.toByte() + aip + byteArrayOf(0x94.toByte()) + afl.size.toByte() + afl + byteArrayOf(0x90.toByte(), 0x00.toByte())
-
-    }
-
-}
-
-object ReadRecordCommandHandler {
-    @OptIn(ExperimentalStdlibApi::class)
-    fun processCommand(command: CommandApdu): ByteArray {
-
-        return byteArrayOf(0x90.toByte(), 0x00.toByte())
-    }
-
-}
-
-object GenerateAcCommandHandler {
-    fun processCommand(command: CommandApdu): ByteArray {
-        // NOT REQUIRED FOR THE APP
-        // Example: return success response with cryptogram
-        return byteArrayOf(0x90.toByte(), 0x00.toByte())
+    fun write(tag: Tag, bytes: ByteArray) {
+        val ndef = Ndef.get(tag) ?: throw IOException("Use a tag already formatted as NDEF.")
+        ndef.use {
+            it.connect()
+            if (!it.isWritable) throw IOException("This tag is read-only.")
+            if (bytes.size > it.maxSize) throw IOException("This tag does not have enough space.")
+            it.writeNdefMessage(NdefMessage(bytes))
+        }
     }
 }
 
-// Utility function to convert ByteArray to Hexadecimal string
-fun ByteArray.toHexString(): String {
-    return joinToString("") { byte -> "%02x".format(byte) }
-}
+/** Reader mode is active only while the scan prompt is visible; work stays off the main thread. */
+internal class NfcScanController(private val activity: WalletActivity) {
+    private val adapter = NfcAdapter.getDefaultAdapter(activity)
+    private val executor = Executors.newSingleThreadExecutor()
+    private var dialog: AlertDialog? = null
+    private var token = 0
+    private val busy = AtomicBoolean(false)
 
-*/
+    fun <T> scan(title: String, message: String, read: (Tag) -> T, done: (T) -> Unit) {
+        cancel()
+        if (adapter == null || !adapter.isEnabled) {
+            AlertDialog.Builder(activity).setTitle("NFC unavailable").setMessage(
+                if (adapter == null) "This phone has no NFC reader. You can still use the camera, manual entry and QR codes."
+                else "Turn on NFC in Android settings, then try again.")
+                .setPositiveButton("OK", null).show()
+            return
+        }
+        val current = token
+        dialog = AlertDialog.Builder(activity).setTitle(title).setMessage(message)
+            .setNegativeButton("Cancel", null).create().also {
+                it.setOnDismissListener { if (current == token) cancel() }
+                it.show()
+            }
+        try {
+            adapter.enableReaderMode(activity, { tag ->
+                if (!busy.compareAndSet(false, true)) return@enableReaderMode
+                executor.execute {
+                    val result = runCatching { read(tag) }
+                    activity.runOnUiThread {
+                        busy.set(false)
+                        if (current == token && !activity.isFinishing && !activity.isDestroyed) {
+                            result.fold(onSuccess = { value -> cancel(); done(value) }, onFailure = { error ->
+                                dialog?.setMessage((error as? IOException)?.message ?: "Could not read this card or tag. Hold it still and try again.")
+                            })
+                        }
+                    }
+                }
+            }, NfcAdapter.FLAG_READER_NFC_A or NfcAdapter.FLAG_READER_NFC_B or NfcAdapter.FLAG_READER_NFC_F or
+                NfcAdapter.FLAG_READER_NFC_V or NfcAdapter.FLAG_READER_NO_PLATFORM_SOUNDS, null)
+        } catch (_: Exception) {
+            cancel()
+            AlertDialog.Builder(activity).setMessage("NFC could not start. Check NFC settings and try again.").setPositiveButton("OK", null).show()
+        }
+    }
+
+    fun payment(done: (CardScan) -> Unit) = scan("Read payment card", "Hold your own contactless card against the back of the phone until the scan finishes.", { tag ->
+        val iso = IsoDep.get(tag) ?: throw IOException("This is not a supported contactless payment card.")
+        iso.use { it.connect(); it.timeout = 2500; EmvReader(it::transceive).read() }
+    }, done)
+
+    fun cancel() {
+        token++
+        runCatching { adapter?.disableReaderMode(activity) }
+        val old = dialog; dialog = null; old?.dismiss()
+    }
+
+    fun close() { cancel(); executor.shutdownNow() }
+}
