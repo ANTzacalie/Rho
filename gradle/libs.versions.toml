@@ -1,15 +1,15 @@
 [versions]
-agp = "8.4.0"
-androidDatabaseSqlcipher = "4.5.0"
-kotlin = "1.9.0"
-coreKtx = "1.13.1"
+agp = "9.5.3"
+androidDatabaseSqlcipher = "4.5.4"
+kotlin = "2.5.0"
+coreKtx = "1.20.0"
 junit = "4.13.2"
-junitVersion = "1.1.5"
-espressoCore = "3.5.1"
-appcompat = "1.6.1"
-material = "1.12.0"
-securityCrypto = "1.1.0-alpha06"
-securityCryptoKtx = "1.0.0"
+junitVersion = "1.3.0"
+espressoCore = "3.7.0"
+appcompat = "1.8.0"
+material = "1.14.0"
+securityCrypto = "1.1.0"
+securityCryptoKtx = "1.1.0"
 
 [libraries]
 android-database-sqlcipher = { module = "net.zetetic:android-database-sqlcipher", version.ref = "androidDatabaseSqlcipher" }

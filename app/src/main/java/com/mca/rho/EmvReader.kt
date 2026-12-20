@@ -52,7 +52,7 @@ internal object BerTlv {
     fun all(bytes: ByteArray, tag: Int): List<ByteArray> = parse(bytes).flatMap { it.all(tag) }
 }
 
-/** Read-only EMV discovery. No VERIFY, GENERATE AC, PIN, or payment authorisation commands. */
+/** Read-only EMV discovery. No VERIFY, GENERATE AC, PIN, or payment authorization commands. */
 internal class EmvReader(private val transceive: (ByteArray) -> ByteArray) {
     private var exchanges = 0
     private val started = System.nanoTime()
